@@ -1,7 +1,7 @@
-<div align="center"><img src="assets/ultron-banner.png" alt="Open Ultron: the glowing red neural orb next to the word ULTRON" width="820">Talk to your PC. It answers. Then it does the work.
+<div align="center"><img src="ultron-banner.png" alt="Open Ultron: the glowing red neural orb next to the word ULTRON" width="820">Talk to your PC. It answers. Then it does the work.
 One free, open-source Windows app: a full voice assistant and Pilot, an AI that drives your PC by voice. A free alternative to OpenAI's Skydive.
 🎙️ Ask it anything	🖱️ Let it take the mouse
-"<img src=""assets/ultron-demo.gif"" alt=""The Ultron neural orb reacting to the wake word, listening, thinking and speaking"" width=""400"">"	"<img src=""assets/pilot-demo.gif"" alt=""Pilot mode: an AI cursor clicks Calculator's buttons by itself and gets 42, then 56"" width=""400"">"
+"<img src=""ultron-demo.gif"" alt=""The Ultron neural orb reacting to the wake word, listening, thinking and speaking"" width=""400"">"	"<img src=""pilot-demo.gif"" alt=""Pilot mode: an AI cursor clicks Calculator's buttons by itself and gets 42, then 56"" width=""400"">"
 """Ultron, what's the weather, and when's my first meeting?""
 A spoken answer in a second or two."	"""Ultron, pilot mode. Add 12 and 30."" Then: ""Now multiply 7 by 8.""
 An AI cursor clicks it all. Nobody touches the mouse."
@@ -67,7 +67,7 @@ Everything it does
 - 📲 Android app (early). The HUD on your phone: ask by voice or camera, on its own with free AI keys or offline with Google Gemma, or linked to your PC by QR code. [Build it yourself](android/README.md); there is no APK to download yet.
 - 🔴 Looks the part. A floating orb on your desktop and a full-screen sci-fi HUD. Prefer a face? Say "humanoid mode".
 <div align="center">
-<img src="assets/ultron-looks.png" alt="The Ultron HUD: the red neural orb on the left, the humanoid Sentinel hologram on the right" width="820">
+<img src="ultron-looks.png" alt="The Ultron HUD: the red neural orb on the left, the humanoid Sentinel hologram on the right" width="820">
 </div>Privacy
 - Everything listens on 127.0.0.1 only. Telemetry from upstream is switched off.
 - Your wake word, speech-to-text and voiceprint stay on your PC. Only the text of your request goes to the AI model you chose, and the voice assistant can run fully local.
@@ -245,14 +245,14 @@ Roadmap
 </div>Support Ultron
 Ultron is free and always will be. If it saves you time, a ⭐ on GitHub helps others find it, and a cup of coffee (or chai, tea, café…) keeps its one human building it.
 <div align="center">From India · UPI	Outside India · USDT (ERC-20)
-"<img src=""assets/donate-upi.png"" alt=""UPI QR code"" width=""180"">"	"<img src=""assets/donate-usdt-erc20.png"" alt=""QR code for the USDT (ERC-20) donation address"" width=""180"">"
+"<img src=" "" alt=""UPI QR code"" width=""180"">"	"<img src="""" alt=""QR code for the USDT (ERC-20) donation address"" width=""180"">"
 Scan with any UPI app · a chai or coffee ☕	0x0FCC9898c5b9a3AC2961a05bAcd983405F3Bc584
 </div>Send only USDT or ETH on the Ethereum network (ERC-20) to the crypto address. Tokens sent on another network (Tron/TRC-20, BNB Chain/BEP-20, and so on) can't be recovered.
 
 Early access for supporters
 Pilot mode and everything else in this README are free for everyone. Future features may reach supporters first, then turn free for everyone about six weeks later, by itself. Nothing that works today will ever be locked.
 1. Support Ultron any way above (or with GitHub Sponsors, coming soon).
-2. Email ultron.supporters@gmail.com with the name you'd like on your key and how you supported (the UPI note or the transaction ID).
+2. Email bobbychoudhary0412@gmail.com with the name you'd like on your key and how you supported (the UPI note or the transaction ID).
 3. Paste the key you get back into Settings → Supporter.
 A one-time chai of $9 / ₹499 or more gets a lifetime key. The key is checked offline: no account, no tracking.
 Hall of fame
