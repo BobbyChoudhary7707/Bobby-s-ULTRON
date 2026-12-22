@@ -1,20 +1,148 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bobby's ULTRON</title>
-  <style>
-    body { background:#111; color:#eee; font-family:sans-serif; text-align:center; padding:2rem; }
-    img { max-width:100%; }
-    a { color:#ff5555; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bobby's ULTRON: talk to your PC</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0307;--panel:#1b0910;--red:#ff2b47;--ember:#ff9a62;--text:#f8eaec;--dim:#bd9aa1}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:1.05rem/1.6 'Instrument Sans',sans-serif;overflow-x:hidden}
+h1,h2,button,.btn{font-family:'Chakra Petch',sans-serif}
+.wrap{width:min(1040px,92%);margin:auto}
+header{position:relative;min-height:100vh;display:grid;place-items:center;text-align:center;padding:2rem 0}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero{position:relative;z-index:1}
+h1{font-size:clamp(4rem,17vw,11rem);line-height:1;letter-spacing:.04em;text-shadow:0 0 20px var(--red),0 0 70px var(--red);animation:glitch 5s infinite}
+@keyframes glitch{0%,92%,100%{transform:none}93%{transform:translateX(-6px) skewX(8deg);text-shadow:6px 0 var(--ember),-6px 0 var(--red)}95%{transform:translateX(5px) skewX(-6deg)}}
+.say{min-height:3.4em;font-size:clamp(1.1rem,3vw,1.5rem);margin:1rem auto;max-width:36ch}
+.say::after{content:"▌";color:var(--red);animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.btn{display:inline-block;margin:.4rem;padding:.8rem 1.6rem;border:2px solid var(--red);color:var(--text);text-decoration:none;font-weight:700;transition:.25s}
+.btn.main,.btn:hover{background:var(--red);box-shadow:0 0 30px var(--red)}
+.btn:hover{transform:translateY(-3px)}
+section{padding:5rem 0}
+h2{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin-bottom:1.5rem}
+.cmds{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+button{background:var(--panel);color:var(--text);border:1px solid #5a1f2c;padding:.7rem 1.1rem;font-size:1rem;cursor:pointer;transition:.2s}
+button:hover,button[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 18px #ff2b4777}
+:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
+#reply{background:var(--panel);border-left:4px solid var(--red);padding:1.2rem;min-height:5.5em}
+#reply.pop{animation:pop .4s}
+@keyframes pop{from{opacity:0;transform:translateX(-18px)}}
+.demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:2rem}
+figure img{width:100%;border:1px solid #5a1f2c;transition:.3s}
+figure img:hover{transform:scale(1.03);box-shadow:0 0 40px #ff2b4766}
+figcaption{color:var(--dim);margin-top:.6rem}
+.ticker{overflow:hidden;white-space:nowrap;background:var(--red);color:#1b0308;font:700 1.3rem 'Chakra Petch',sans-serif;padding:.6rem 0}
+.ticker div{display:inline-block;animation:run 22s linear infinite}
+.ticker span{padding:0 1.5rem}
+@keyframes run{to{transform:translateX(-50%)}}
+footer{text-align:center;padding:4rem 1rem;color:var(--dim)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <h1>Bobby's ULTRON</h1>
-  <img src="ultron-banner.png" alt="ULTRON banner">
-  <p>A voice assistant for Windows 10/11.</p>
-  <img src="ultron-demo.gif" alt="ULTRON demo">
-  <p><a href="https://github.com/BobbyChoudhary7707/Bobby-s-ULTRON">Get it on GitHub</a></p>
+<header>
+  <canvas id="orb" aria-hidden="true"></canvas>
+  <div class="hero wrap">
+    <h1>ULTRON</h1>
+    <p>Bobby's free, open-source voice assistant for Windows 10/11</p>
+    <p class="say" id="type"></p>
+    <a class="btn main" href="https://github.com/BobbyChoudhary7707/Bobby-s-ULTRON">Get it on GitHub</a>
+    <a class="btn" href="#try">See what you can say</a>
+    <a class="btn" href="#contact">Contact Bobby</a>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<main class="wrap">
+  <section id="try">
+    <h2>Say it. Watch it happen.</h2>
+    <div class="cmds" id="cmds"></div>
+    <p id="reply" aria-live="polite">Pick a command to see what ULTRON does.</p>
+  </section>
+  <section>
+    <h2>Meet your new co-pilot</h2>
+    <div class="demos">
+      <figure><img src="ultron-demo.gif" alt="The ULTRON orb listening and speaking"><figcaption>Wake it with “Ultron” and it answers out loud.</figcaption></figure>
+      <figure><img src="pilot-demo.gif" alt="Pilot mode clicking calculator buttons"><figcaption>Say “pilot mode” and it takes the mouse.</figcaption></figure>
+    </div>
+  </section>
+  <section id="contact" style="text-align:center">
+    <h2>Meet Bobby</h2>
+    <a class="btn main" href="https://er-bobbychoudhary.netlify.app/" target="_blank" rel="noopener">View my portfolio</a>
+    <a class="btn" href="https://www.linkedin.com/in/bobbychoudhary07/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    <a class="btn" href="mailto:bobbychoudhry0412@gmail.com">Email me</a>
+    <p style="margin-top:1rem;overflow-wrap:anywhere">bobbychoudhry0412@gmail.com</p>
+  </section>
+</main>
+
+<footer>Bobby's ULTRON · Apache 2.0 license</footer>
+
+<script>
+const data=[
+ ["Weather and meetings","Ultron, what's the weather, and when's my first meeting?","It answers out loud using the forecast and your Google Calendar."],
+ ["Set a reminder","Ultron, remind me to call Mom at 7.","It sets the reminder, and you get it at 7."],
+ ["Read my screen","Ultron, what's on my screen?","A local vision model looks and explains. The screenshot stays on your PC."],
+ ["Check mail","Ultron, any new mail from my boss?","It reads your Gmail and can draft a reply. It never sends on its own."],
+ ["Play music","Pilot mode. Open YouTube and play lo-fi music.","Example task: it switches to YouTube, searches and clicks play."]
+];
+const $=id=>document.getElementById(id);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let energy=0;
+
+data.forEach(([label,,answer])=>{
+  const b=document.createElement('button');
+  b.textContent=label;b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{
+    document.querySelectorAll('#cmds button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    const r=$('reply');r.textContent=answer;r.classList.remove('pop');void r.offsetWidth;r.classList.add('pop');
+    energy=1;
+  };
+  $('cmds').append(b);
+});
+
+const words=['Voice assistant','Pilot mode','Voice ID','Offline wake word','Reminders','Free'];
+$('tick').innerHTML=words.concat(words,words,words).map(w=>`<span>${w}</span>`).join('');
+
+let i=0,n=0,dir=1;
+(function type(){
+  const s='“'+data[i][1]+'”';
+  if(still){$('type').textContent=s;return}
+  n+=dir;$('type').textContent=s.slice(0,n);
+  let wait=dir>0?45:18;
+  if(n>=s.length){dir=-1;wait=1800;energy=1}
+  else if(n<=0){dir=1;i=(i+1)%data.length}
+  setTimeout(type,wait);
+})();
+
+const c=$('orb'),x=c.getContext('2d');
+let w,h,mx=0,my=0,t=0;
+const size=()=>{w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;if(still)draw()};
+const pts=Array.from({length:650},(_,k)=>{
+  const y=1-2*(k+.5)/650,r=Math.sqrt(1-y*y),a=k*2.39996;
+  return[Math.cos(a)*r,y,Math.sin(a)*r];
+});
+function draw(){
+  t+=.004+energy*.02;energy*=.97;
+  x.clearRect(0,0,w,h);
+  const R=Math.min(w,h)*.42,ay=t+mx,ax=.3+my;
+  for(const[px,py,pz]of pts){
+    const X=px*Math.cos(ay)+pz*Math.sin(ay),Z=pz*Math.cos(ay)-px*Math.sin(ay);
+    const Y=py*Math.cos(ax)-Z*Math.sin(ax),D=py*Math.sin(ax)+Z*Math.cos(ax);
+    const wave=1+Math.sin(py*9+t*14)*(.03+energy*.13),s=(D+2)/2;
+    x.fillStyle=`rgba(255,${40+energy*110},70,${.12+(D+1)*.25})`;
+    x.beginPath();x.arc(w/2+X*R*wave,h/2+Y*R*wave,s*1.7,0,7);x.fill();
+  }
+  if(!still)requestAnimationFrame(draw);
+}
+addEventListener('resize',size);
+addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5)*1.2;my=(e.clientY/innerHeight-.5)*.8});
+size();if(!still)draw();
+</script>
 </body>
 </html>
