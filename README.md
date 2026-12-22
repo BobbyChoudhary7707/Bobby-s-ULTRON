@@ -245,7 +245,7 @@ Roadmap
 </div>Support Ultron
 Ultron is free and always will be. If it saves you time, a ⭐ on GitHub helps others find it, and a cup of coffee (or chai, tea, café…) keeps its one human building it.
 <div align="center">From India · UPI	Outside India · USDT (ERC-20)
-"<img src=" "" alt=""UPI QR code"" width=""180"">"	"<img src="""" alt=""QR code for the USDT (ERC-20) donation address"" width=""180"">"
+"<img src="donate to Enviroment.jpeg"" alt=""UPI QR code"" width=""180"">"	"<img src="donate to Enviroment.jpeg""" alt=""QR code for the USDT (ERC-20) donation address"" width=""180"">"
 Scan with any UPI app · a chai or coffee ☕	0x0FCC9898c5b9a3AC2961a05bAcd983405F3Bc584
 </div>Send only USDT or ETH on the Ethereum network (ERC-20) to the crypto address. Tokens sent on another network (Tron/TRC-20, BNB Chain/BEP-20, and so on) can't be recovered.
 
